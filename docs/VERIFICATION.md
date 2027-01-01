@@ -1,0 +1,6 @@
+# Verification · 2027-01-01
+
+- Three separate cloud development reviewers implemented the pure deterministic engines from the official rulebooks. Exhaustive integration tests exercise **594 Nyakuza + 64 Sheriff + 36 Peanuts = 694 terminal paths**, immutable state transitions, legal choices, 6-turn completion and quiz schema.
+- Independent reviewer ran full AppTest with both assigned modes and mocked DeepSeek, reviewed official rules, access restrictions, protected knowledge payload, research limits. Findings addressed: all questions four options; removed cultural-distance/purchase-intention cue before later games; corrected Peanuts refill and Nyakuza bid labels; replaced starter README; documented preview-only boundaries.
+- AI tests exercise the configured model string, JSON parsing, source allowlist, follow-up messages, personal-information filtering, refusal of missing key. **Mock results are not evidence that the real provider works.** The researcher reports the deployed Streamlit Secrets already configured. Deployment and a synthetic live rule-question test are recorded separately.
+- No participant recruitment or persistent research collection; no claim that simplified six-turn encounters fully reproduce retail game.
