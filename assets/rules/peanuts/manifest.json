@@ -1,0 +1,69 @@
+[
+  {
+    "after": "overview",
+    "file": "assets/rules/peanuts/00_ai_table.jpg",
+    "caption": "道具概念图（非实物照片或正式开局）：左侧是起始行动标记、计分方块和金币；中央是计分版图，上方为表演牌，右侧是数字起始牌。下方彩色牌为道具展示，实际起始手牌数量和布局请以规则说明为准。",
+    "source": "https://www.cmon.com/products/peanuts-talent-show/",
+    "kind": "ai concept",
+    "callouts": [
+      {
+        "x": 9,
+        "y": 22,
+        "label": "先手标记"
+      },
+      {
+        "x": 10,
+        "y": 48,
+        "label": "计分方块"
+      },
+      {
+        "x": 8,
+        "y": 62,
+        "label": "金币"
+      },
+      {
+        "x": 48,
+        "y": 44,
+        "label": "计分版图"
+      },
+      {
+        "x": 48,
+        "y": 8,
+        "label": "表演牌"
+      },
+      {
+        "x": 87,
+        "y": 30,
+        "label": "数字起始牌"
+      }
+    ]
+  },
+  {
+    "after": "overview",
+    "file": "assets/rules/peanuts/01_components.png",
+    "caption": "实体组件示意：起始牌、可招募表演牌、金币、计分方块和起始行动标记；实际标记为史努比立牌，此处以通用麦克风占位。原型依据官方规则手册印刷页2–3。",
+    "source": "https://www.cmon.com/wp-content/uploads/2026/03/Peanuts-Talent-Show-Rulebook-v6_Web.pdf",
+    "kind": "schematic"
+  },
+  {
+    "after": "游戏目标",
+    "file": "assets/rules/peanuts/02_board_layout.png",
+    "caption": "中央版图结构示意：计分轨道周围分布表演牌招募位置，计分方块记录玩家的才艺分。本图仅示意功能布局和轨道局部，不复制完整正版版图。依据官方规则手册印刷页5。",
+    "source": "https://www.cmon.com/wp-content/uploads/2026/03/Peanuts-Talent-Show-Rulebook-v6_Web.pdf",
+    "kind": "schematic"
+  },
+  {
+    "after": "起始牌组与出牌",
+    "file": "assets/rules/peanuts/03_tabletop.png",
+    "caption": "三人桌面的结构示意：起始标记指示先出牌者，每位玩家有自己的牌区，中间共同出牌。图中牌面仅用于说明位置，不代表本次试玩的实际牌序。依据官方规则手册印刷页4、6。",
+    "source": "https://www.cmon.com/wp-content/uploads/2026/03/Peanuts-Talent-Show-Rulebook-v6_Web.pdf",
+    "kind": "schematic"
+  },
+  {
+    "after": "金币与新牌",
+    "file": "assets/rules/peanuts/04_player_area.png",
+    "caption": "个人牌区示意：手牌、弃牌区、个人牌堆，以及作为招募资源的金币。招募的新牌先进入弃牌区；牌堆耗尽时重组弃牌，再补充手牌。图中数字仅演示组件，不代表特定价格。依据官方规则手册印刷页7–9。",
+    "source": "https://www.cmon.com/wp-content/uploads/2026/03/Peanuts-Talent-Show-Rulebook-v6_Web.pdf",
+    "kind": "schematic"
+  }
+]

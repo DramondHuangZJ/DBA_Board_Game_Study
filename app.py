@@ -1,6 +1,7 @@
 """CityU DBA independent, Chinese-only controlled study development preview."""
 from __future__ import annotations
 import hmac
+from pathlib import Path
 import json
 import os
 import random
@@ -13,7 +14,7 @@ from dba_games import nyakuza, sheriff, peanuts
 import tutor
 import visuals
 
-VERSION="DBA-2027-01-01-v1"
+VERSION="DBA-2027-01-01-v2"
 MODULES={m.GAME["id"]:m for m in (nyakuza,sheriff,peanuts)}
 STAGES=("intro","rules","play","quiz","handoff")
 st.set_page_config(page_title="桌游互动体验研究",page_icon="🎲",layout="wide",initial_sidebar_state="collapsed")
@@ -114,7 +115,7 @@ def render_header(s):
 def preview_entry():
     st.info("仅供研究人员进行开发与技术测试。未开放正式参与者招募，不收集正式研究数据。本次试玩会话仅保存在服务器内存，刷新或关闭可能丢失。")
     st.markdown("本预览包含三个游戏。您会阅读简体中文材料、完成六次简短操作及五道规则理解题。AI辅助组可向教练输入自己的问题并继续追问。")
-    st.caption("游戏内容采用研究者编写的中文说明与示意组件。游戏标识用于识别相应产品；不代表出版社认可或正式授权的商业改编。本体验不是完整商业版对局。")
+    st.caption("游戏内容采用研究者编写的中文说明、原版道具参考及原创教学示意图。产品标识与道具参考仅用于研究预览，不代表出版社认可或正式授权的商业改编。本体验不是完整商业版对局。")
     mode=st.radio("测试模式",["随机分组","AI辅助组（测试）","无AI辅助组（测试）"],horizontal=True,key="start_mode")
     ai_enabled=truth(setting("AI_HELPER_ENABLED","false"))
     configured=bool(setting("DEEPSEEK_API_KEY","").strip())
@@ -199,15 +200,41 @@ def render_tutor(s,m,gs,public_board=None):
                 s["events"].append({"game_id":m.GAME["id"],"type":"coach_error","code":str(e)})
                 st.warning(ERRORS.get(str(e),"教练暂时不可用；您的试玩进度不受影响。"))
 
+ASSET_ROOT=Path(__file__).resolve().parent
+
+@st.cache_data
+def load_rule_visuals(game_id):
+    path=ASSET_ROOT/"assets"/"rules"/game_id/"manifest.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []
+
+def render_rule_visuals(records, section):
+    entries=[r for r in records if r["after"]==section]
+    labels={"official excerpt":"原版实物／规则书图","schematic":"原创教学示意图","ai concept":"AI生成的道具概念图"}
+    for entry in entries:
+        kind=labels[entry["kind"]]
+        if entry["kind"]=="ai concept":
+            st.html(visuals.annotated_concept(ASSET_ROOT/entry["file"], entry.get("callouts", []),entry["caption"]))
+            st.caption(f"{kind} · {entry['caption']}")
+        else:
+            st.image(str(ASSET_ROOT/entry["file"]),caption=f"{kind} · {entry['caption']}",width="stretch")
+
 def render_rules(s,m,gs):
     g=m.GAME
     st.header(g["title"]+" · 规则学习")
+    records=load_rule_visuals(g["id"])
+    if records:
+        with st.container(border=True):
+            st.markdown("#### 认识游戏道具与桌面")
+            st.caption("根据原版道具的功能和形状绘制。颜色、图案及空间位置为原创或 AI 生成的教学示意，并非原版实物照片或精确复刻；下方互动采用简化教学版。")
+            render_rule_visuals(records,"overview")
+            st.caption(f"[查看原版实物及产品图片（出版社官网，仅开发预览）]({g['sources'][0]})")
     st.info(g["scope"])
     st.html(visuals.rules(g["id"]))
     for rule in g["rules"]:
         with st.container(border=True):
             st.markdown("#### "+rule["title"])
             st.write(rule["body"])
+            render_rule_visuals(records,rule["title"])
     render_tutor(s,m,gs)
     continue_button(s,"开始／返回互动体验","play","dba_rules_next")
 

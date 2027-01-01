@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 from streamlit.testing.v1 import AppTest
 from dba_games import nyakuza,sheriff,peanuts
 import tutor
@@ -45,6 +46,10 @@ def test_complete(monkeypatch,mode):
         button(at,"继续：规则学习").click();run(at)
         assert at.session_state["dba_session"]["stage"]=="rules"
         assert bool(at.text_area)==(mode.startswith("AI"))
+        manifest=json.loads((ROOT/"assets"/"rules"/gid/"manifest.json").read_text(encoding="utf-8"))
+        assert len(at.get("imgs"))==sum(r["kind"]!="ai concept" for r in manifest)
+        assert len([m for m in at.get("html") if "dba-photo-wrap" in m.proto.body])==sum(r["kind"]=="ai concept" for r in manifest)
+
         if mode.startswith("AI"):
             at.text_area[0].set_value("如何开始？")
             button(at,"询问AI教练").click();run(at)

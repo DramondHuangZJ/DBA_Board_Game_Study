@@ -92,3 +92,30 @@ def board(game,public):
         rows.append(f'<div class="dba-board-row"><div class="dba-board-title">{escape(label)}</div>{tiles}</div>')
     body='<div class="dba-board">'+''.join(rows)+'</div>'
     return _outer(game,body,"公开试玩面板 · 当前状态")
+
+def annotated_concept(path, callouts, alt):
+    """HTML labels remain legible on desktop and mobile; underlying photo is unmodified."""
+    data=b64encode(path.read_bytes()).decode("ascii")
+    badges=[]
+    legend=[]
+    for i,callout in enumerate(callouts):
+        letter=chr(65+i)
+        label=escape(str(callout["label"]))
+        x,y=float(callout["x"]),float(callout["y"])
+        if not (0 <= x <= 100 and 0 <= y <= 100):
+            raise ValueError("callout outside image")
+        badges.append(f'<span class="dba-photo-badge" style="left:{x}%;top:{y}%" aria-hidden="true">{letter}<span class="dba-photo-badge-label"> {label}</span></span>')
+        legend.append(f'<span><b>{letter}</b> {label}</span>')
+    legend_html="".join(legend)
+    badges_html="".join(badges)
+    return f"""
+    <style>
+    .dba-photo-wrap{{position:relative;border-radius:12px;overflow:hidden;border:1px solid #d9e0e7;background:#fbf5ef}}
+    .dba-photo-wrap img{{width:100%;height:auto;display:block}}
+    .dba-photo-badge{{position:absolute;transform:translate(-50%,-50%);color:#17334b;background:#ffffffed;border:1.5px solid #17334b;border-radius:6px;padding:4px 7px;box-shadow:0 2px 5px #0003;font:700 clamp(11px,1.6vw,16px)/1.2 system-ui,sans-serif;white-space:nowrap}}
+    .dba-photo-legend{{display:flex;gap:6px 16px;flex-wrap:wrap;font:500 14px/1.5 system-ui,sans-serif;color:#17334b;background:#fff;border:1px solid #d9e0e7;padding:10px 12px;margin-top:6px;border-radius:9px}}
+    @media(max-width:580px){{.dba-photo-badge-label{{display:none}}}}
+    </style>
+    <div class="dba-photo-wrap"><img src="data:image/jpeg;base64,{data}" alt="{escape(alt,quote=True)}">{badges_html}</div>
+    <div class="dba-photo-legend" aria-label="道具名称">{legend_html}</div>
+    """

@@ -1,0 +1,69 @@
+[
+  {
+    "after": "overview",
+    "file": "assets/rules/sheriff/00_ai_table.jpg",
+    "caption": "道具概念图（非实物照片或正式开局）：上方为个人摊位；中央为警长立牌、五类货牌和金币；下方为货袋、抽牌与弃牌。此图袋口为抽绳造型，实际版布袋为扣合式，数量和配色仅作展示。",
+    "source": "https://www.cmon.com/products/sheriff-of-nottingham-2nd-edition/",
+    "kind": "ai concept",
+    "callouts": [
+      {
+        "x": 48,
+        "y": 19,
+        "label": "个人摊位"
+      },
+      {
+        "x": 9,
+        "y": 54,
+        "label": "警长立牌"
+      },
+      {
+        "x": 49,
+        "y": 64,
+        "label": "货牌"
+      },
+      {
+        "x": 86,
+        "y": 52,
+        "label": "金币"
+      },
+      {
+        "x": 42,
+        "y": 90,
+        "label": "货袋"
+      },
+      {
+        "x": 87,
+        "y": 85,
+        "label": "抽牌与弃牌"
+      }
+    ]
+  },
+  {
+    "after": "overview",
+    "file": "assets/rules/sheriff/01_components.png",
+    "caption": "基础实体组件（原创示意）：货牌、带扣商人布袋、个人摊位、警长纸板立像及金币。官方产品页可查看原版实物与图片。",
+    "source": "https://www.cmon.com/products/sheriff-of-nottingham-2nd-edition/",
+    "kind": "schematic"
+  },
+  {
+    "after": "商人与警长",
+    "file": "assets/rules/sheriff/02_table_layout.png",
+    "caption": "四人桌面布局（原创示意）。这款游戏没有公共地图；每个玩家有自己的摊位和同色布袋，中间是抽牌堆、弃牌堆和公共金币储备。",
+    "source": "https://www.cmon.com/wp-content/uploads/2023/06/Rulebook.pdf#page=6",
+    "kind": "schematic"
+  },
+  {
+    "after": "装袋与申报",
+    "file": "assets/rules/sheriff/03_bag.png",
+    "caption": "货牌装入可扣合布袋的实体操作（原创示意）；图中的货物仅演示组件与操作，并非正式测验题目。",
+    "source": "https://www.cmon.com/wp-content/uploads/2023/06/Rulebook.pdf#page=8",
+    "kind": "schematic"
+  },
+  {
+    "after": "本练习使用的货物",
+    "file": "assets/rules/sheriff/04_goods.png",
+    "caption": "试玩使用的五种货物牌（原创示意）：蓝框为合法类型，红框为违禁类型。牌面价值和罚金分别标示；数字引用官方规则。",
+    "source": "https://www.cmon.com/wp-content/uploads/2023/06/Rulebook.pdf#page=16",
+    "kind": "schematic"
+  }
+]
